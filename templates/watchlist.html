@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Watchlist</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">🎬 CineMatch</div>
+
+    <div class="nav-links">
+        <a href="/">🏠 Home</a>
+        <a href="/#trending">🔥 Trending</a>
+        <a href="/#top-rated">⭐ Top Rated</a>
+        <a href="/watchlist">❤️ Watchlist</a>
+        <a href="/about">ℹ About</a>
+        <a href="/contact">📞 Contact</a>
+    </div>
+</nav>
+
+<section class="section watchlist-page">
+    <h2>❤️ My Watchlist</h2>
+
+    {% if watchlist_movies %}
+    <div class="movie-row">
+        {% for movie in watchlist_movies %}
+        <div class="movie-card">
+            <a href="/movie/{{ movie.title }}" class="movie-link">
+                <img src="{{ movie.poster }}" alt="{{ movie.title }}">
+                <div class="movie-info">
+                    <h3>{{ movie.title }}</h3>
+                    <p>⭐ {{ movie.rating }} | 📅 {{ movie.year }}</p>
+                    <p>{{ movie.genre }}</p>
+                </div>
+            </a>
+
+            <a href="/remove_watchlist/{{ movie.title }}" class="remove-btn">Remove</a>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+        <p class="error">Your watchlist is empty.</p>
+    {% endif %}
+</section>
+
+</body>
+</html>

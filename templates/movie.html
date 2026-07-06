@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ movie.title }}</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">🎬 CineMatch</div>
+
+    <div class="nav-links">
+        <a href="/">🏠 Home</a>
+        <a href="/#trending">🔥 Trending</a>
+        <a href="/#top-rated">⭐ Top Rated</a>
+        <a href="/watchlist">❤️ Watchlist</a>
+        <a href="/about">ℹ About</a>
+        <a href="/contact">📞 Contact</a>
+    </div>
+</nav>
+
+<section class="movie-details">
+    <img src="{{ movie.poster }}" alt="{{ movie.title }}">
+
+    <div class="details">
+        <h1>{{ movie.title }}</h1>
+        <p>⭐ {{ movie.rating }} / 10</p>
+        <p>📅 {{ movie.year }}</p>
+        <p>🎭 {{ movie.genre }}</p>
+        <p><b>Director:</b> {{ movie.director }}</p>
+        <p><b>Cast:</b> {{ movie.cast }}</p>
+
+        <h3>Overview</h3>
+        <p>{{ movie.overview }}</p>
+
+        {% if is_added %}
+            <a href="/watchlist" class="watchlist-btn added">✅ Added to Watchlist</a>
+        {% else %}
+            <a href="/add_watchlist/{{ movie.title }}" class="watchlist-btn">❤️ Add to Watchlist</a>
+        {% endif %}
+    </div>
+</section>
+
+<section class="section">
+    <h2>Similar Movies</h2>
+
+    <div class="movie-row">
+        {% for movie in recommendations %}
+        <a href="/movie/{{ movie.title }}" class="movie-link">
+            <div class="movie-card">
+                <img src="{{ movie.poster }}" alt="{{ movie.title }}">
+                <div class="movie-info">
+                    <h3>{{ movie.title }}</h3>
+                    <p>⭐ {{ movie.rating }} | 📅 {{ movie.year }}</p>
+                    <p>{{ movie.genre }}</p>
+                </div>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+
+</body>
+</html>

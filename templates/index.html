@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CineMatch Pro</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">🎬 CineMatch</div>
+
+    <div class="nav-links">
+        <a href="/">🏠 Home</a>
+        <a href="/#trending">🔥 Trending</a>
+        <a href="/#top-rated">⭐ Top Rated</a>
+        <a href="/watchlist">❤️ Watchlist</a>
+        <a href="/about">ℹ About</a>
+        <a href="/contact">📞 Contact</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="hero-content">
+        <h2>Find Your Next Favorite Movie</h2>
+        <p>AI-powered movie recommendation system using genre, cast, director and keywords</p>
+
+        <form method="POST" class="search-box">
+            <input type="text" name="movie" placeholder="Search movie name..." required>
+
+            <select name="genre">
+                {% for genre in genres %}
+                <option value="{{ genre }}" {% if genre == selected_genre %}selected{% endif %}>
+                    {{ genre }}
+                </option>
+                {% endfor %}
+            </select>
+
+            <button type="submit">Recommend</button>
+        </form>
+    </div>
+</section>
+
+<section class="section" id="trending">
+    <h2>🔥 Trending Movies</h2>
+    <div class="movie-row">
+        {% for movie in trending %}
+        <a href="/movie/{{ movie.title }}" class="movie-link">
+            <div class="movie-card">
+                <img src="{{ movie.poster }}" alt="{{ movie.title }}">
+                <div class="movie-info">
+                    <h3>{{ movie.title }}</h3>
+                    <p>⭐ {{ movie.rating }} | 📅 {{ movie.year }}</p>
+                    <p>{{ movie.genre }}</p>
+                </div>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="section" id="top-rated">
+    <h2>⭐ Top Rated Movies</h2>
+    <div class="movie-row">
+        {% for movie in top_rated %}
+        <a href="/movie/{{ movie.title }}" class="movie-link">
+            <div class="movie-card">
+                <img src="{{ movie.poster }}" alt="{{ movie.title }}">
+                <div class="movie-info">
+                    <h3>{{ movie.title }}</h3>
+                    <p>⭐ {{ movie.rating }} | 📅 {{ movie.year }}</p>
+                    <p>{{ movie.genre }}</p>
+                </div>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+
+{% if searched_movie %}
+<section class="section">
+    <h2>Recommended for "{{ searched_movie }}"</h2>
+
+    {% if recommendations %}
+    <div class="movie-row">
+        {% for movie in recommendations %}
+        <a href="/movie/{{ movie.title }}" class="movie-link">
+            <div class="movie-card">
+                <img src="{{ movie.poster }}" alt="{{ movie.title }}">
+                <div class="movie-info">
+                    <h3>{{ movie.title }}</h3>
+                    <p>⭐ {{ movie.rating }} | 📅 {{ movie.year }}</p>
+                    <p>{{ movie.genre }}</p>
+                    <p class="mini-text">Director: {{ movie.director }}</p>
+                </div>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p class="error">No movies found for this search and genre.</p>
+    {% endif %}
+</section>
+{% endif %}
+
+<footer>
+    <p>Made by Vasantha Kumar | CineMatch Pro Movie Recommendation System</p>
+</footer>
+
+</body>
+</html>
